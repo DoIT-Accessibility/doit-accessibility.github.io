@@ -13,9 +13,9 @@
 			--border: light-dark(#ccc, #333);
 			--text: light-dark(#444, #ccc);
 			--gray-text: light-dark(#777, #777);
-			--highlight: light-dark(#2278BB, #2278BB);
+			--highlight: light-dark(#2279BB, #2279BB);
 			--highlight-text: light-dark(#fff, #000);
-			--lowlight: light-dark(#f7f7f7, #444);
+			--lowlight: light-dark(#eee, #444);
 		}
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font: 1rem/1.25 system-ui, sans-serif; background: var(--page); color: var(--text); display: flex; flex-direction: column; min-height: 100dvh; }
@@ -32,7 +32,7 @@
 		.cards > * { display: flex; border-radius: 1em; background: var(--card); color: var(--text);  }
 		.cards :is(a, label) { flex: 1; border-radius: inherit; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0.75em; gap: 0.25em; }
 		.cards input[type="checkbox"] { position: absolute; opacity: 0; }
-		.cards strong { color: var(--highlight); font-size: 1.5em; }
+		.cards strong { color: var(--highlight); font-size: clamp(1em, 1em + 1.25vw, 1.5em); }
 		.cards span { color: var(--gray-text); }
 		.cards label:has(:checked) { background: var(--highlight); color: var(--highlight-text); }
 		.cards label:has(:checked) :is(strong, span) { color: inherit; }
@@ -48,8 +48,8 @@
 		#ttt textarea { height: 100%; width: 100%; font: inherit; font-size: 1.5rem; padding: 0 1rem; border: none; outline: none; background: transparent; resize: none; }
 		#ttt .input textarea::placeholder { color: var(--highlight); }
 		#ttt .output { transform: rotate(180deg); background: var(--lowlight); }
-		#ttt .toolbar { flex: 0 1 0; display: flex; gap: 0.25rem; justify-content: center; }
-		#ttt .toolbar h2 { margin-right: auto; }
+		#ttt .toolbar { display: flex; gap: 0.25rem; justify-content: center; }
+		#ttt .toolbar h2 { display: none; }
 		.toolbar :is(button, .button) { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--highlight); font-size: 1.5rem; display: flex; align-items: center; justify-content: center; text-decoration: none; }
 	</style>
 </head>
