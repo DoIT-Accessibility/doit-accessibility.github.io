@@ -7,15 +7,16 @@
 	<title>Language Launch Pad</title>
 	<style>
 		:root {
-			color-scheme: light dark;
-			--page: light-dark(#c8d0d8, #111);
+			color-scheme: light;
+			--page: light-dark(#eee, #111);
 			--card: light-dark(#fff, #222);
-			--border: light-dark(#ccc, #333);
-			--text: light-dark(#444, #ccc);
+			--border: light-dark(#fff, #222);
+			--border-highlight: light-dark(#BADAF3, #666);
+			--text: light-dark(#333, #ccc);
 			--gray-text: light-dark(#666, #999);
-			--highlight: light-dark(#2279BB, #2C8ED9);
+			--highlight: light-dark(#2278BB, #288DDC);
 			--highlight-text: light-dark(#fff, #000);
-			--lowlight: light-dark(#eee, #222);
+			--lowlight: light-dark(#f9f9f9, #222);
 		}
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		html { font-size: clamp(1rem, 0.85rem + 0.75vw, 1.75rem); touch-action: manipulation; overscroll-behavior: none; }
@@ -25,7 +26,7 @@
 		a { text-decoration: none; }
 		a:focus-visible, label:has(:focus-visible) { outline: 3px solid var(--highlight); }
 		main { flex: 1; display: flex; flex-direction: column; gap: 0.5em; margin: 0.5em; min-height: 0; }
-		main > section { flex: 1; display: none; flex-direction: column; gap: 0.5em; overflow-y: auto; }
+		main > section { flex: 1; display: none; flex-direction: column; gap: 0.5em; }
 		main > section#home, main > section:target { display: flex; }
 		body:has(main > section:not(#home):target) #home { display: none; }
 		section header { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
@@ -56,6 +57,14 @@
 		.toolbar :is(button, .button) { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--highlight); font-size: 1.5rem; display: flex; align-items: center; justify-content: center; text-decoration: none; }
 		.toolbar :is(button, .button):active { background: var(--highlight); color: var(--highlight-text); }
 		.cards, .toolbar { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+.cards > *, .toolbar :is(button, .button) {
+	border: 1.5px solid transparent;
+	background:
+		linear-gradient(var(--card), var(--card)) padding-box,
+		linear-gradient(var(--border-highlight), var(--border) 15% 85%, var(--border-highlight)) border-box;
+}
+
 </style>
 </head>
 <body>
