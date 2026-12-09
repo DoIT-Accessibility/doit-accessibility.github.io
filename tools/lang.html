@@ -57,14 +57,12 @@
 		.toolbar :is(button, .button) { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--highlight); font-size: 1.5rem; display: flex; align-items: center; justify-content: center; text-decoration: none; }
 		.toolbar :is(button, .button):active { background: var(--highlight); color: var(--highlight-text); }
 		.cards, .toolbar { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-
-.cards > *, .toolbar :is(button, .button) {
-	border: 1.5px solid transparent;
-	background:
-		linear-gradient(var(--card), var(--card)) padding-box,
-		linear-gradient(var(--border-highlight), var(--border) 15% 85%, var(--border-highlight)) border-box;
-}
-
+		.cards > *, .toolbar :is(button, .button) { 
+			border: 1.5px solid transparent;
+			background:
+				linear-gradient(var(--card), var(--card)) padding-box,
+				linear-gradient(var(--border-highlight), var(--border) 15% 85%, var(--border-highlight)) border-box;
+		}
 </style>
 </head>
 <body>
